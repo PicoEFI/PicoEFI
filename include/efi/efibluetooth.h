@@ -365,11 +365,12 @@ typedef efi_status (EFI_API *efi_bluetooth_config_register_pin_callback)(
     void *context
 );
 
+// link_key has EFI_BLUETOOTH_HCI_LINK_KEY_SIZE bytes.
 typedef efi_status (EFI_API *efi_bluetooth_config_register_get_link_key_callback_function)(
     struct efi_bluetooth_config_protocol *self,
     void *context,
     struct efi_bluetooth_address *bd_addr,
-    uint8_t link_key[EFI_BLUETOOTH_HCI_LINK_KEY_SIZE]
+    uint8_t *link_key
 );
 
 typedef efi_status (EFI_API *efi_bluetooth_config_register_get_link_key_callback)(
@@ -378,11 +379,12 @@ typedef efi_status (EFI_API *efi_bluetooth_config_register_get_link_key_callback
     void *context
 );
 
+// link_key has EFI_BLUETOOTH_HCI_LINK_KEY_SIZE bytes.
 typedef efi_status (EFI_API *efi_bluetooth_config_register_set_link_key_callback_function)(
     struct efi_bluetooth_config_protocol *self,
     void *context,
     struct efi_bluetooth_address *bd_addr,
-    uint8_t link_key[EFI_BLUETOOTH_HCI_LINK_KEY_SIZE]
+    uint8_t *link_key
 );
 
 // callback is taken by value, like its siblings'; it is printed as a pointer

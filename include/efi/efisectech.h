@@ -509,10 +509,11 @@ typedef efi_status (EFI_API *efi_smart_card_edge_disconnect)(
     efi_handle scard_handle
 );
 
+// csn has EFI_SCARD_CSN_SIZE bytes.
 typedef efi_status (EFI_API *efi_smart_card_edge_get_csn)(
     struct efi_smart_card_edge_protocol *self,
     efi_handle scard_handle,
-    uint8_t csn[EFI_SCARD_CSN_SIZE]
+    uint8_t *csn
 );
 
 typedef efi_status (EFI_API *efi_smart_card_edge_get_reader_name)(
