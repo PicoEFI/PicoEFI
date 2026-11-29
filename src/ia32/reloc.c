@@ -95,12 +95,18 @@ __attribute__((__regparm__(0), __cdecl__)) efi_status picoefi_relocate(
         } else if (tag == DT_RELRENT && !has_relr_entry_size) {
             relr_entry_size = dynamic->d_un.d_val;
             has_relr_entry_size = true;
+        } else if (tag == DT_PLTRELSZ) {
+            // LLD 7 and 8 give a PLT table even where it is empty.
+            if (dynamic->d_un.d_val != 0) {
+                return EFI_LOAD_ERROR;
+            }
         } else if (tag != DT_RELCOUNT && tag != DT_HASH && tag != DT_GNU_HASH && tag != DT_STRTAB
                 && tag != DT_SYMTAB && tag != DT_STRSZ && tag != DT_SYMENT && tag != DT_PLTGOT
                 && tag != DT_DEBUG && tag != DT_SYMBOLIC && tag != DT_BIND_NOW && tag != DT_FLAGS
                 && tag != DT_FLAGS_1 && tag != DT_INIT && tag != DT_FINI && tag != DT_INIT_ARRAY
                 && tag != DT_INIT_ARRAYSZ && tag != DT_FINI_ARRAY && tag != DT_FINI_ARRAYSZ
-                && tag != DT_PREINIT_ARRAY && tag != DT_PREINIT_ARRAYSZ) {
+                && tag != DT_PREINIT_ARRAY && tag != DT_PREINIT_ARRAYSZ
+                && tag != DT_JMPREL && tag != DT_PLTREL) {
             // Any other tag, or a table given twice, may mean relocations not
             // applied here.
             return EFI_LOAD_ERROR;

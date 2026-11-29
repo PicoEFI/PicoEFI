@@ -41,6 +41,7 @@ struct elf64_rela {
 };
 
 #define DT_NULL 0
+#define DT_PLTRELSZ 2
 #define DT_PLTGOT 3
 #define DT_HASH 4
 #define DT_STRTAB 5
@@ -56,6 +57,7 @@ struct elf64_rela {
 #define DT_REL 17
 #define DT_RELSZ 18
 #define DT_RELENT 19
+#define DT_PLTREL 20
 #define DT_DEBUG 21
 #define DT_JMPREL 23
 #define DT_BIND_NOW 24
