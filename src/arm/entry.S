@@ -189,7 +189,7 @@ efi_image_size:
 .Lbase_relocations_end:
 
 // The word the base relocation block names; nothing reads it.
-.data
+.section .data
 .balign 0x1000
 .Ldummy:
 .long 0
@@ -220,7 +220,7 @@ __ctors_start:
 __ctors_end:
 .size __ctors_end, . - __ctors_end
 
-.text
+.section .text
 .syntax unified
 .arm
 .globl _start

@@ -193,7 +193,7 @@ efi_image_size:
 .Lbase_relocations_end:
 
 // The word the base relocation block names; nothing reads it.
-.data
+.section .data
 .balign 0x1000
 .Ldummy:
 .long 0
@@ -204,27 +204,27 @@ efi_image_size:
 .globl __init_array_start, __init_array_end, __ctors_start, __ctors_end
 .hidden __init_array_start, __init_array_end, __ctors_start, __ctors_end
 
-.section .picoefi_init_array_start, "aw", @init_array
+.section .picoefi_init_array_start, "aw", %init_array
 .type __init_array_start, %object
 __init_array_start:
 .size __init_array_start, . - __init_array_start
 
-.section .picoefi_init_array_end, "aw", @init_array
+.section .picoefi_init_array_end, "aw", %init_array
 .type __init_array_end, %object
 __init_array_end:
 .size __init_array_end, . - __init_array_end
 
-.section .picoefi_ctors_start, "aw", @progbits
+.section .picoefi_ctors_start, "aw", %progbits
 .type __ctors_start, %object
 __ctors_start:
 .size __ctors_start, . - __ctors_start
 
-.section .picoefi_ctors_end, "aw", @progbits
+.section .picoefi_ctors_end, "aw", %progbits
 .type __ctors_end, %object
 __ctors_end:
 .size __ctors_end, . - __ctors_end
 
-.text
+.section .text
 .globl _start
 .type _start, %function
 _start:

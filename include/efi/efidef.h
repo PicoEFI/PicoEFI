@@ -17,16 +17,16 @@
 #   if defined(__x86_64__) || defined(__amd64__)
 #       define EFI_API __attribute__((__ms_abi__))
 #   elif defined(__i386__)
-// Plain cdecl, whatever -mrtd or -mregparm the rest of the program uses.
-// regparm(0) comes first: Clang 9 crashes on the other order when a macro
-// supplies it.
+        // Plain cdecl, whatever -mrtd or -mregparm the rest of the program
+        // uses. regparm(0) comes first: Clang 9 crashes on the other order
+        // when a macro supplies it.
 #       define EFI_API __attribute__((__regparm__(0), __cdecl__))
 #   elif defined(__arm__)
-// Base standard: floating-point values go in core registers, whatever the
-// program's float ABI.
+        // Base standard: floating-point values go in core registers, whatever
+        // the program's float ABI.
 #       define EFI_API __attribute__((__pcs__("aapcs")))
 #   else
-// The platform's standard calling convention is the UEFI one.
+        // The platform's standard calling convention is the UEFI one.
 #       define EFI_API
 #   endif
 #endif

@@ -56,8 +56,8 @@ __attribute__((__ms_abi__)) efi_status picoefi_relocate(
 
     // _start passes the bounds of the data, which is all that relocations may
     // change.
-    if (data_start < image_base || data_end < data_start || (uintptr_t)dynamic < data_start
-     || (uintptr_t)dynamic > data_end
+    if (data_start < image_base || data_end < data_start
+     || (uintptr_t)dynamic < data_start || (uintptr_t)dynamic > data_end
      || ((uintptr_t)dynamic & (__alignof__(struct elf64_dyn) - 1)) != 0) {
         return EFI_LOAD_ERROR;
     }
@@ -100,12 +100,13 @@ __attribute__((__ms_abi__)) efi_status picoefi_relocate(
             if (dynamic->d_un.d_val != 0) {
                 return EFI_LOAD_ERROR;
             }
-        } else if (tag != DT_RELACOUNT && tag != DT_HASH && tag != DT_GNU_HASH && tag != DT_STRTAB
-                && tag != DT_SYMTAB && tag != DT_STRSZ && tag != DT_SYMENT && tag != DT_PLTGOT
-                && tag != DT_DEBUG && tag != DT_SYMBOLIC && tag != DT_BIND_NOW && tag != DT_FLAGS
-                && tag != DT_FLAGS_1 && tag != DT_INIT && tag != DT_FINI && tag != DT_INIT_ARRAY
-                && tag != DT_INIT_ARRAYSZ && tag != DT_FINI_ARRAY && tag != DT_FINI_ARRAYSZ
-                && tag != DT_PREINIT_ARRAY && tag != DT_PREINIT_ARRAYSZ
+        } else if (tag != DT_RELACOUNT && tag != DT_HASH && tag != DT_GNU_HASH
+                && tag != DT_STRTAB && tag != DT_SYMTAB && tag != DT_STRSZ
+                && tag != DT_SYMENT && tag != DT_PLTGOT && tag != DT_DEBUG
+                && tag != DT_SYMBOLIC && tag != DT_BIND_NOW && tag != DT_FLAGS
+                && tag != DT_FLAGS_1 && tag != DT_INIT && tag != DT_FINI
+                && tag != DT_INIT_ARRAY && tag != DT_INIT_ARRAYSZ && tag != DT_FINI_ARRAY
+                && tag != DT_FINI_ARRAYSZ && tag != DT_PREINIT_ARRAY && tag != DT_PREINIT_ARRAYSZ
                 && tag != DT_JMPREL && tag != DT_PLTREL) {
             // Any other tag, or a table given twice, may mean relocations not
             // applied here.
@@ -123,7 +124,8 @@ __attribute__((__ms_abi__)) efi_status picoefi_relocate(
     }
     if (has_relr_table != has_relr_size || has_relr_table != has_relr_entry_size
      || (has_relr_table
-      && (relr_entry_size != sizeof(uint64_t) || relr_size > data_lo
+      && (relr_entry_size != sizeof(uint64_t)
+       || relr_size > data_lo
        || relr_table > data_lo - relr_size
        || ((image_base + relr_table) & (__alignof__(uint64_t) - 1)) != 0))) {
         return EFI_LOAD_ERROR;
