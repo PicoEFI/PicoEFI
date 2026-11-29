@@ -164,16 +164,7 @@ struct efi_memory_descriptor {
 
 // UEFI aligns 64-bit fields to 8 bytes, which the IA-32 ABI does only with
 // -malign-double.
-#if (defined(__cplusplus) && __cplusplus >= 201103L) \
- || (!defined(__cplusplus) && defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L)
-static_assert(
-    sizeof(struct efi_memory_descriptor) == 40, "Build with -malign-double on IA-32 (32-bit x86)."
-);
-#elif !defined(__cplusplus) && defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
-_Static_assert(
-    sizeof(struct efi_memory_descriptor) == 40, "Build with -malign-double on IA-32 (32-bit x86)."
-);
-#endif
+typedef char efi_ia32_build_has_malign_double[sizeof(struct efi_memory_descriptor) == 40 ? 1 : -1];
 
 #define EFI_OS_INDICATIONS_BOOT_TO_FW_UI 0x0000000000000001
 #define EFI_OS_INDICATIONS_TIMESTAMP_REVOCATION 0x0000000000000002
