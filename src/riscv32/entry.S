@@ -69,7 +69,8 @@ efi_load_slide:
 .Lpe_signature:
 .ascii "PE\0\0"
 .short EFI_IMAGE_MACHINE_RISCV32 // Machine
-.short (.Lsections_end - .Lsections) / 40 // NumberOfSections
+// Not worked out from labels, as Clang 9 cannot divide their difference.
+.short 4 // NumberOfSections
 .long 0 // TimeDateStamp
 .long 0 // PointerToSymbolTable
 .long 0 // NumberOfSymbols
@@ -116,7 +117,8 @@ efi_image_size:
 .long 0 // SizeOfHeapReserve
 .long 0 // SizeOfHeapCommit
 .long 0 // LoaderFlags
-.long (.Lsections - .Ldirectories) / 8 // NumberOfRvaAndSizes
+// Not worked out from labels, as NumberOfSections is not.
+.long 6 // NumberOfRvaAndSizes
 
 .Ldirectories:
 .quad 0 // Export Table
