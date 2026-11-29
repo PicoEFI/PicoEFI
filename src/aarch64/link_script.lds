@@ -11,34 +11,35 @@ PHDRS
 
 SECTIONS
 {
+    /* LLD before 9 rejects PC-relative references to absolute symbols, so what
+       would be one, such as a size, is added to the address of .text, 0. */
     . = 0;
-    picoefi_image_base = ABSOLUTE(.);
-    picoefi_image_size = ABSOLUTE(picoefi_image_end - picoefi_image_base);
 
     .text : {
+        picoefi_image_base = .;
         KEEP(*(.pe_header))
 
         . = ALIGN(0x1000);
 
-        picoefi_text_start = ABSOLUTE(.);
+        picoefi_text_start = .;
         *(.text .text.*)
     } :text
 
     . = ALIGN(0x1000);
-    picoefi_text_end = ABSOLUTE(.);
-    picoefi_text_size = ABSOLUTE(picoefi_text_end - picoefi_text_start);
+    picoefi_text_end = .;
+    picoefi_text_size = ADDR(.text) + (picoefi_text_end - picoefi_text_start);
 
     .rodata : {
-        picoefi_reloc_start = ABSOLUTE(.);
+        picoefi_reloc_start = .;
         *(.dummy_reloc)
 
         . = ALIGN(0x1000);
-        picoefi_reloc_end = ABSOLUTE(.);
-        picoefi_reloc_size = ABSOLUTE(picoefi_reloc_end - picoefi_reloc_start);
+        picoefi_reloc_end = .;
 
-        picoefi_rodata_start = ABSOLUTE(.);
+        picoefi_rodata_start = .;
         *(.rodata .rodata.*)
     } :rodata
+    picoefi_reloc_size = ADDR(.text) + (picoefi_reloc_end - picoefi_reloc_start);
 
     /* The dynamic tables and relocations of the PIE, which are only read. */
     .gnu.hash : {
@@ -65,11 +66,11 @@ SECTIONS
        with MAX or ?:, which gold miscomputes. */
     . = ALIGN(0x1000);
     . += (. == picoefi_rodata_start) * 0x1000;
-    picoefi_rodata_end = ABSOLUTE(.);
-    picoefi_rodata_size = ABSOLUTE(picoefi_rodata_end - picoefi_rodata_start);
+    picoefi_rodata_end = .;
+    picoefi_rodata_size = ADDR(.text) + (picoefi_rodata_end - picoefi_rodata_start);
 
     .dynamic : {
-        picoefi_data_start = ABSOLUTE(.);
+        picoefi_data_start = .;
         *(.dynamic)
     } :data :dynamic
 
@@ -119,15 +120,17 @@ SECTIONS
     .pad : {
         BYTE(0)
         . = ALIGN(0x1000);
-        picoefi_data_rawend = ABSOLUTE(.);
+        picoefi_data_rawend = .;
     } :data
-    picoefi_data_rawsize = ABSOLUTE(picoefi_data_rawend - picoefi_data_start);
-    picoefi_initialized_data_size = ABSOLUTE(picoefi_reloc_size +
-        picoefi_rodata_size + picoefi_data_rawsize);
+    picoefi_data_rawsize = ADDR(.text) + (picoefi_data_rawend - picoefi_data_start);
+    picoefi_initialized_data_size = ADDR(.text) +
+        (picoefi_reloc_end - picoefi_reloc_start) +
+        (picoefi_rodata_end - picoefi_rodata_start) +
+        (picoefi_data_rawend - picoefi_data_start);
 
     /* .bss must come last: nothing with file contents may follow it. */
     .bss : {
-        picoefi_bss_start = ABSOLUTE(.);
+        picoefi_bss_start = .;
         *(.bss .bss.*)
         *(COMMON)
     } :data
@@ -136,13 +139,14 @@ SECTIONS
     ASSERT(picoefi_bss_start == picoefi_data_rawend,
         ".bss does not follow the padding")
 
-    picoefi_bss_end = ABSOLUTE(ALIGN(0x1000));
-    picoefi_bss_size = ABSOLUTE(picoefi_bss_end - picoefi_bss_start);
+    picoefi_bss_end = ADDR(.text) + (ALIGN(0x1000) - picoefi_image_base);
+    picoefi_bss_size = ADDR(.text) + (picoefi_bss_end - picoefi_bss_start);
 
-    picoefi_data_end = ABSOLUTE(ALIGN(0x1000));
-    picoefi_data_size = ABSOLUTE(picoefi_data_end - picoefi_data_start);
+    picoefi_data_end = ADDR(.text) + (ALIGN(0x1000) - picoefi_image_base);
+    picoefi_data_size = ADDR(.text) + (picoefi_data_end - picoefi_data_start);
 
-    picoefi_image_end = ABSOLUTE(ALIGN(0x1000));
+    picoefi_image_end = ADDR(.text) + (ALIGN(0x1000) - picoefi_image_base);
+    picoefi_image_size = ADDR(.text) + (picoefi_image_end - picoefi_image_base);
 
     /DISCARD/ : {
         *(.eh_frame*)
