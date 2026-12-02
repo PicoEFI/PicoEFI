@@ -197,8 +197,8 @@ efi_image_size:
 .long 0
 
 // The constructors' bounds, for the program to call them: labels, as
-// efi_load_slide is, in empty sections the link script places first and last
-// in .picoefi_init_array and .picoefi_ctors.
+// efi_load_slide is, in empty sections that link_script_ctors.lds places first
+// and last in .picoefi_init_array and .picoefi_ctors.
 .globl __init_array_start, __init_array_end, __ctors_start, __ctors_end
 .hidden __init_array_start, __init_array_end, __ctors_start, __ctors_end
 
