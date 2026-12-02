@@ -40,6 +40,24 @@ struct elf64_rela {
     int64_t r_addend;
 };
 
+struct elf32_sym {
+    uint32_t st_name;
+    uint32_t st_value;
+    uint32_t st_size;
+    uint8_t st_info;
+    uint8_t st_other;
+    uint16_t st_shndx;
+};
+
+struct elf64_sym {
+    uint32_t st_name;
+    uint8_t st_info;
+    uint8_t st_other;
+    uint16_t st_shndx;
+    uint64_t st_value;
+    uint64_t st_size;
+};
+
 #define DT_NULL 0
 #define DT_PLTRELSZ 2
 #define DT_PLTGOT 3
@@ -81,22 +99,53 @@ struct elf64_rela {
 #define ELF64_R_SYM(i) ((i) >> 32)
 #define ELF64_R_TYPE(i) ((i) & (uint64_t)0xffffffff)
 
+#define ELF32_ST_BIND(i) ((i) >> 4)
+#define ELF32_ST_TYPE(i) ((i) & 0xf)
+#define ELF64_ST_BIND(i) ((i) >> 4)
+#define ELF64_ST_TYPE(i) ((i) & 0xf)
+
+#define SHN_UNDEF 0
+#define SHN_ABS 0xfff1
+
+#define STB_WEAK 2
+
+#define STT_TLS 6
+#define STT_GNU_IFUNC 10
+
 #define R_386_NONE 0
+#define R_386_32 1
+#define R_386_GLOB_DAT 6
+#define R_386_JMP_SLOT 7
 #define R_386_RELATIVE 8
 
 #define R_X86_64_NONE 0
+#define R_X86_64_64 1
+#define R_X86_64_GLOB_DAT 6
+#define R_X86_64_JUMP_SLOT 7
 #define R_X86_64_RELATIVE 8
 
 #define R_AARCH64_NONE 0
+#define R_AARCH64_ABS64 257
+#define R_AARCH64_GLOB_DAT 1025
+#define R_AARCH64_JUMP_SLOT 1026
 #define R_AARCH64_RELATIVE 1027
 
 #define R_RISCV_NONE 0
+#define R_RISCV_32 1
+#define R_RISCV_64 2
+#define R_RISCV_JUMP_SLOT 5
 #define R_RISCV_RELATIVE 3
 
 #define R_LARCH_NONE 0
+#define R_LARCH_32 1
+#define R_LARCH_64 2
+#define R_LARCH_JUMP_SLOT 5
 #define R_LARCH_RELATIVE 3
 
 #define R_ARM_NONE 0
+#define R_ARM_ABS32 2
+#define R_ARM_GLOB_DAT 21
+#define R_ARM_JUMP_SLOT 22
 #define R_ARM_RELATIVE 23
 
 #endif
