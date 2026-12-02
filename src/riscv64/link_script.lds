@@ -56,6 +56,13 @@ SECTIONS
         *(.dynstr)
     } :rodata
 
+    /* Apart from .rela.dyn, and ahead of the pattern that would take it: GNU
+       ld 2.27 and older subtract the size of its output section from
+       DT_RELASZ, and LLD 7 gives that size as DT_PLTRELSZ. */
+    .rela.plt : {
+        *(.rela.plt)
+    } :rodata
+
     .rela.dyn : {
         *(.rela.*)
     } :rodata
