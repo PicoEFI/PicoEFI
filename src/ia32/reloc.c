@@ -137,7 +137,7 @@ __attribute__((__regparm__(0), __cdecl__)) efi_status picoefi_relocate(
                 && tag != DT_FLAGS && tag != DT_FLAGS_1 && tag != DT_INIT
                 && tag != DT_FINI && tag != DT_INIT_ARRAY && tag != DT_INIT_ARRAYSZ
                 && tag != DT_FINI_ARRAY && tag != DT_FINI_ARRAYSZ && tag != DT_PREINIT_ARRAY
-                && tag != DT_PREINIT_ARRAYSZ) {
+                && tag != DT_PREINIT_ARRAYSZ && tag != DT_RPATH && tag != DT_RUNPATH) {
             // Any other tag, or a table given twice, may mean relocations not
             // applied here.
             return EFI_LOAD_ERROR;

@@ -71,6 +71,7 @@ struct elf64_sym {
 #define DT_SYMENT 11
 #define DT_INIT 12
 #define DT_FINI 13
+#define DT_RPATH 15
 #define DT_SYMBOLIC 16
 #define DT_REL 17
 #define DT_RELSZ 18
@@ -83,6 +84,7 @@ struct elf64_sym {
 #define DT_FINI_ARRAY 26
 #define DT_INIT_ARRAYSZ 27
 #define DT_FINI_ARRAYSZ 28
+#define DT_RUNPATH 29
 #define DT_FLAGS 30
 #define DT_PREINIT_ARRAY 32
 #define DT_PREINIT_ARRAYSZ 33
