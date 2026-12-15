@@ -278,8 +278,8 @@ __attribute__((__ms_abi__)) efi_status picoefi_relocate(
         }
     }
 
-    // Nor may two entries change the same byte. Linkers before LLD 9 leave the
-    // tables out of order, and others put symbolic entries after relative
+    // Nor may two entries change the same byte. LLD before 9 leaves the tables
+    // out of order, and other linkers put symbolic entries after relative
     // ones, so the entries are taken in runs of rising addresses, each walked
     // alongside every later run, and alongside the words of the RELR table,
     // which rise, stepping past the lower address each time.
